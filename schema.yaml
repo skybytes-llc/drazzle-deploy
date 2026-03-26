@@ -1,0 +1,73 @@
+# ---------------------------------------------------------------------------
+# Drazzle Server — Oracle Resource Manager Schema
+#
+# This file controls the "Create Stack" wizard UI in Oracle Cloud.
+# All variables are hidden with sensible defaults so users can deploy
+# by clicking Next → Next → Create with zero configuration.
+# ---------------------------------------------------------------------------
+
+title: "Drazzle AI Customer Support Server"
+description: "Deploy Drazzle to Oracle Cloud Free Tier (Always Free ARM instance)"
+schemaVersion: 1.1.0
+version: "1.0"
+locale: "en"
+
+variableGroups:
+  - title: "Hidden"
+    visible: false
+    variables:
+      - tenancy_ocid
+      - region
+      - compartment_ocid
+      - instance_shape
+      - ocpus
+      - memory_in_gbs
+      - boot_volume_size_in_gbs
+      - ssh_public_key
+
+variables:
+  tenancy_ocid:
+    type: string
+    title: "Tenancy OCID"
+    visible: false
+
+  region:
+    type: string
+    title: "Region"
+    visible: false
+
+  compartment_ocid:
+    type: oci:identity:compartment:id
+    title: "Compartment"
+    visible: false
+    required: true
+
+  instance_shape:
+    type: string
+    title: "Compute Shape"
+    visible: false
+    default: "VM.Standard.A1.Flex"
+
+  ocpus:
+    type: integer
+    title: "OCPUs"
+    visible: false
+    default: 4
+
+  memory_in_gbs:
+    type: integer
+    title: "Memory (GB)"
+    visible: false
+    default: 24
+
+  boot_volume_size_in_gbs:
+    type: integer
+    title: "Boot Volume (GB)"
+    visible: false
+    default: 50
+
+  ssh_public_key:
+    type: string
+    title: "SSH Public Key"
+    visible: false
+    default: ""
