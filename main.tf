@@ -86,27 +86,42 @@ resource "oci_core_security_list" "drazzle" {
   ingress_security_rules {
     protocol = "6"
     source   = "0.0.0.0/0"
-    tcp_options { min = 22; max = 22 }
+    tcp_options {
+      min = 22
+      max = 22
+    }
   }
   ingress_security_rules {
     protocol = "6"
     source   = "0.0.0.0/0"
-    tcp_options { min = 80; max = 80 }
+    tcp_options {
+      min = 80
+      max = 80
+    }
   }
   ingress_security_rules {
     protocol = "6"
     source   = "0.0.0.0/0"
-    tcp_options { min = 443; max = 443 }
+    tcp_options {
+      min = 443
+      max = 443
+    }
   }
   ingress_security_rules {
     protocol = "6"
     source   = "0.0.0.0/0"
-    tcp_options { min = 8420; max = 8420 }
+    tcp_options {
+      min = 8420
+      max = 8420
+    }
   }
   ingress_security_rules {
     protocol = "1"
     source   = "0.0.0.0/0"
-    icmp_options { type = 3; code = 4 }
+    icmp_options {
+      type = 3
+      code = 4
+    }
   }
 }
 
